@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <!-- Link to our CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The main box that holds the whole game -->
+  <main class="game-container">
+    <h1>Tic Tac Toe</h1>
+
+    <!-- Shows whose turn it is, or the result -->
+    <p id="status" class="status" aria-live="polite">Player X's turn</p>
+
+    <!-- The 3x3 board. data-index matches the position in the JavaScript array -->
+    <div class="board">
+      <button type="button" class="cell" data-index="0" aria-label="Cell 1"></button>
+      <button type="button" class="cell" data-index="1" aria-label="Cell 2"></button>
+      <button type="button" class="cell" data-index="2" aria-label="Cell 3"></button>
+      <button type="button" class="cell" data-index="3" aria-label="Cell 4"></button>
+      <button type="button" class="cell" data-index="4" aria-label="Cell 5"></button>
+      <button type="button" class="cell" data-index="5" aria-label="Cell 6"></button>
+      <button type="button" class="cell" data-index="6" aria-label="Cell 7"></button>
+      <button type="button" class="cell" data-index="7" aria-label="Cell 8"></button>
+      <button type="button" class="cell" data-index="8" aria-label="Cell 9"></button>
+    </div>
+
+    <button type="button" id="restart-button" class="restart-button">Restart Game</button>
+  </main>
+
+  <!-- Link to our JavaScript file (at the end, so the HTML loads first) -->
+  <script src="script.js"></script>
+</body>
+</html>

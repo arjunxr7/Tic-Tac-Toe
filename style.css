@@ -1,0 +1,126 @@
+/* ===== Basic reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Page background and centering ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+}
+
+/* ===== Game card ===== */
+.game-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  color: #4a3f8c;
+  margin-bottom: 12px;
+}
+
+/* ===== Turn / result message ===== */
+.status {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #444;
+  padding: 10px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: #f1effb;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+/* Added by JavaScript when the game ends */
+.status.game-over {
+  background: #4a3f8c;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* ===== 3x3 board ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;              /* keeps every cell square */
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(2.5rem, 14vw, 4rem); /* text grows with screen size */
+  font-weight: bold;
+  font-family: inherit;
+  line-height: 1;
+  background: #f1effb;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+/* Hover effect only on cells that can still be clicked */
+.cell:hover:enabled {
+  background: #ddd8f7;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+/* ===== X and O colors ===== */
+.cell.x {
+  color: #e63965;
+}
+
+.cell.o {
+  color: #1593d1;
+}
+
+/* ===== Winning cells ===== */
+.cell.winner {
+  background: #ffe066;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ffc300;
+}
+
+/* ===== Restart button ===== */
+.restart-button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #ff7e5f, #e63965);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.restart-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(230, 57, 101, 0.4);
+}
+
+.restart-button:active {
+  transform: translateY(0);
+}
